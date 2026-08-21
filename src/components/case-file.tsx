@@ -81,3 +81,88 @@ export default function CaseFile({ Arrow }: CaseFileProps) {
     </article>
   );
 }
+
+const researchCaseNav = [
+  { label: "Problem", id: "case-002-problem" },
+  { label: "Hypothesis", id: "case-002-hypothesis" },
+  { label: "Investigation", id: "case-002-investigation" },
+  { label: "Documents", id: "case-002-documents" },
+  { label: "Web research", id: "case-002-web" },
+  { label: "Architecture", id: "case-002-architecture" },
+  { label: "Engineering", id: "case-002-engineering" },
+  { label: "Validation", id: "case-002-validation" },
+  { label: "Deployment", id: "case-002-deployment" },
+  { label: "Security", id: "case-002-security" },
+  { label: "Limitations", id: "case-002-limitations" },
+  { label: "Lessons", id: "case-002-lessons" },
+  { label: "Next", id: "case-002-next" },
+  { label: "Result", id: "case-002-result" },
+];
+
+export function ResearchCaseFile({ Arrow }: CaseFileProps) {
+  const [expanded, setExpanded] = useState(false);
+  const [activeSection, setActiveSection] = useState(researchCaseNav[0].id);
+
+  useEffect(() => {
+    const openFromHash = () => {
+      if (window.location.hash === "#case-002") setExpanded(true);
+    };
+    const openFromEvent = (event: Event) => {
+      if ((event as CustomEvent<string>).detail === "case-002") setExpanded(true);
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    window.addEventListener("open-case-file", openFromEvent);
+    return () => {
+      window.removeEventListener("hashchange", openFromHash);
+      window.removeEventListener("open-case-file", openFromEvent);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const sections = researchCaseNav.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible?.target.id) setActiveSection(visible.target.id);
+    }, { rootMargin: "-24% 0px -62%", threshold: [0.15, 0.5, 0.9] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [expanded]);
+
+  const closeCase = () => {
+    setExpanded(false);
+    window.history.replaceState(null, "", "#cases");
+    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900;
+    window.setTimeout(() => document.getElementById("cases")?.scrollIntoView({ behavior: "smooth", block: "start" }), delay);
+  };
+
+  return (
+    <article className={`case-file ${expanded ? "is-expanded" : ""}`} id="case-002">
+      <header className="case-heading"><span className="case-index">CASE 002</span><h3>AI Research &amp; Document<br className="desktop-break" /> Agent</h3><span className="case-accent" /></header>
+      <div className="case-status"><span>Status</span><strong>COMPLETED / DEPLOYED</strong><p>An evidence-grounded research workflow combining local documents and web sources.</p></div>
+      <div className="case-question case-preview-question"><span>The question</span><p>Can an AI system combine document retrieval and web research<br className="desktop-break" /> into one grounded research workflow?</p></div>
+      <div className="case-file-body" id="case-002-content">
+        <div className="case-progress" aria-label="Case study progress"><div className="case-progress-track"><span style={{ width: `${((researchCaseNav.findIndex((item) => item.id === activeSection) + 1) / researchCaseNav.length) * 100}%` }} /></div><span>{String(researchCaseNav.findIndex((item) => item.id === activeSection) + 1).padStart(2, "0")} / {String(researchCaseNav.length).padStart(2, "0")}</span></div>
+        <nav className="case-local-nav" aria-label="Case study sections">{researchCaseNav.map((item) => <a className={activeSection === item.id ? "is-active" : ""} href={`#${item.id}`} key={item.id}>{item.label}</a>)}</nav>
+        <section className="case-study-section" id="case-002-problem"><div className="case-section-heading"><span>01 / The problem</span><p>Research information is fragmented across local documents and the web.</p></div><p className="case-statement">Researchers need to find passages, search current information, compare evidence, synthesize it, and trace answers back to sources. Doing this manually is slow and weakens the connection between an answer and its evidence.</p></section>
+        <section className="case-study-section" id="case-002-hypothesis"><div className="case-section-heading"><span>02 / The hypothesis</span><p>An LLM should receive evidence before it is asked to synthesize.</p></div><div className="ai-flow"><strong>Documents + web sources</strong><i aria-hidden="true">↓</i><strong>Retrieval</strong><i aria-hidden="true">↓</i><strong>Relevant evidence</strong><i aria-hidden="true">↓</i><strong>LLM synthesis</strong><i aria-hidden="true">↓</i><strong>Grounded answer + citations</strong></div></section>
+        <section className="case-study-section" id="case-002-investigation"><div className="case-section-heading"><span>03 / The investigation</span><p>The platform is designed around a Retrieval-Augmented Generation workflow.</p></div><div className="data-flow"><div className="data-flow-node"><span>01</span><strong>User research question</strong><i aria-hidden="true">↓</i></div><div className="data-flow-node"><span>02</span><strong>Research session</strong><i aria-hidden="true">↓</i></div><div className="data-flow-node"><span>03</span><strong>Document retrieval + web search</strong><i aria-hidden="true">↓</i></div><div className="data-flow-node"><span>04</span><strong>Relevant evidence</strong><i aria-hidden="true">↓</i></div><div className="data-flow-node"><span>05</span><strong>Context construction</strong><i aria-hidden="true">↓</i></div><div className="data-flow-node"><span>06</span><strong>LLM generation</strong><i aria-hidden="true">↓</i></div><div className="data-flow-node"><span>07</span><strong>Cited research answer</strong></div></div></section>
+        <section className="case-study-section" id="case-002-documents"><div className="case-section-heading"><span>04 / The document pipeline</span><p>Local knowledge is prepared for semantic retrieval.</p></div><div className="case-detail-grid"><section className="case-detail-card"><span>Supported inputs</span><h4>TXT / PDF / DOCX</h4><p>Users can upload common research document formats for indexing.</p></section><section className="case-detail-card"><span>Indexing</span><h4>Chunks + embeddings</h4><p>Documents are processed into relevant chunks and indexed so retrieval can use semantic similarity rather than keyword matching alone.</p></section><section className="case-detail-card"><span>Research context</span><h4>Persistent sessions</h4><p>Document retrieval is part of a repeatable research session instead of an isolated prompt.</p></section></div></section>
+        <section className="case-study-section" id="case-002-web"><div className="case-section-heading"><span>05 / Web research</span><p>Tavily extends the workflow beyond the uploaded document set.</p></div><div className="ai-flow"><strong>LOCAL KNOWLEDGE</strong><i aria-hidden="true">+</i><strong>WEB KNOWLEDGE</strong><i aria-hidden="true">↓</i><strong>RELEVANT EVIDENCE BEFORE GENERATION</strong></div><p className="case-statement">Web retrieval provides current sources that can be combined with local documents before the answer is generated.</p></section>
+        <section className="case-study-section" id="case-002-architecture"><div className="case-section-heading"><span>06 / The RAG architecture</span><p>Each stage makes the evidence path visible.</p></div><div className="case-architecture"><div className="architecture-node"><span>01</span><strong>User / research question</strong><p>The researcher starts a question inside a persistent research session.</p><i aria-hidden="true">↓</i></div><div className="architecture-node"><span>02</span><strong>Local documents</strong><p>Uploaded TXT, PDF, and DOCX files are embedded and searched.</p><i aria-hidden="true">↓</i></div><div className="architecture-node"><span>03</span><strong>Web sources</strong><p>Tavily retrieves relevant web evidence alongside local knowledge.</p><i aria-hidden="true">↓</i></div><div className="architecture-node"><span>04</span><strong>Retrieved evidence</strong><p>Relevant passages and web results are assembled into context.</p><i aria-hidden="true">↓</i></div><div className="architecture-node"><span>05</span><strong>Context builder</strong><p>The generation context keeps source material available for citation.</p><i aria-hidden="true">↓</i></div><div className="architecture-node"><span>06</span><strong>Gemini</strong><p>Gemini synthesizes an answer from the supplied evidence.</p><i aria-hidden="true">↓</i></div><div className="architecture-node"><span>07</span><strong>Grounded answer + citations</strong><p>The result connects the answer to its supporting sources.</p></div></div></section>
+        <section className="case-study-section" id="case-002-engineering"><div className="case-section-heading"><span>07 / Technology decisions</span><p>The model is one part of a broader production-oriented system.</p></div><div className="implementation-grid"><div><span>Language</span><strong>Python</strong></div><div><span>Application</span><strong>FastAPI / Uvicorn</strong></div><div><span>Retrieval</span><strong>RAG / embeddings / vector search</strong></div><div><span>Models and web</span><strong>Gemini / Tavily</strong></div><div><span>Persistence</span><strong>SQLite / research sessions</strong></div><div><span>Delivery</span><strong>Git / GitHub / Render</strong></div></div><div className="case-section-heading"><span>Engineering surface</span><p>The project includes the system around the model.</p></div><ul className="evidence-list"><li>API structure and document management</li><li>Retrieval pipelines and persistent sessions</li><li>Error handling, testing, logging, and observability</li><li>Environment-variable configuration and deployment documentation</li></ul></section>
+        <section className="case-study-section" id="case-002-validation"><div className="case-section-heading"><span>08 / Validation</span><p>Validation covered the application, repository, and deployment surfaces.</p></div><div className="case-detail-grid"><section className="case-detail-card"><span>Automated tests</span><h4>53 tests passed</h4><p>The completed system includes an automated test suite.</p></section><section className="case-detail-card"><span>Repository checks</span><h4>Syntax / SQLite / README</h4><p>Python syntax, generated SQLite ignore rules, and documentation were validated.</p></section><section className="case-detail-card"><span>Runtime checks</span><h4>Startup / health / UI</h4><p>Deployment startup, API health, and UI availability were included in validation.</p></section></div></section>
+        <section className="case-study-section" id="case-002-deployment"><div className="case-section-heading"><span>09 / Deployment</span><p>The production service is deployed on Render.</p></div><div className="ai-flow"><strong>FastAPI</strong><i aria-hidden="true">+</i><strong>Uvicorn</strong><i aria-hidden="true">+</i><strong>Render</strong><i aria-hidden="true">↓</i><strong>LIVE RESEARCH SERVICE</strong></div><p className="case-statement">The application successfully starts and exposes the deployed service at the production URL.</p></section>
+        <section className="case-study-section" id="case-002-security"><div className="case-section-heading"><span>10 / Security</span><p>Secrets stay outside the repository and deployment artifact.</p></div><div className="case-detail-grid"><section className="case-detail-card"><span>Configuration</span><h4>Environment variables</h4><p>Sensitive configuration is supplied through the runtime environment.</p></section><section className="case-detail-card"><span>Protected credentials</span><h4>No committed API keys</h4><p>Gemini and Tavily API keys remain outside GitHub and are never exposed in the portfolio.</p></section></div></section>
+        <section className="case-study-section" id="case-002-limitations"><div className="case-section-heading"><span>11 / Limitations</span><p>Current constraints remain part of the evidence.</p></div><ul className="evidence-list"><li>Web research depends on external search availability.</li><li>LLM-generated answers can still contain errors.</li><li>Retrieval quality depends on document quality and indexing.</li><li>Free hosting may introduce cold-start latency.</li><li>The MVP is not yet designed for large-scale multi-user production workloads.</li><li>Advanced ranking and retrieval evaluation can be improved.</li></ul></section>
+        <section className="case-study-section" id="case-002-lessons"><div className="case-section-heading"><span>12 / What I learned</span><p>The important engineering problem is the system surrounding the model.</p></div><div className="ai-flow"><strong>DATA</strong><i aria-hidden="true">→</i><strong>RETRIEVAL</strong><i aria-hidden="true">→</i><strong>CONTEXT</strong><i aria-hidden="true">→</i><strong>GENERATION</strong><i aria-hidden="true">→</i><strong>EVALUATION</strong><i aria-hidden="true">→</i><strong>OBSERVABILITY</strong><i aria-hidden="true">→</i><strong>DEPLOYMENT</strong></div><p className="case-statement">The project established practical understanding of RAG systems, vector retrieval, LLM integration, API design, testing, environment management, and deployment.</p></section>
+        <section className="case-study-section" id="case-002-next"><div className="case-section-heading"><span>13 / Next investigation</span><p>Potential improvements for the next version.</p></div><ul className="evidence-list future-list"><li>Hybrid keyword + semantic retrieval</li><li>Reranking and better chunking strategies</li><li>Retrieval evaluation metrics and source quality scoring</li><li>Multi-document comparison and streaming responses</li><li>Authentication and user-specific research workspaces</li><li>Background research jobs and a production database</li><li>Improved observability and evaluation datasets</li></ul></section>
+        <section className="case-study-section" id="case-002-result"><div className="case-section-heading"><span>14 / Final result</span><p>A working research workflow now connects local and web evidence.</p></div><div className="classification-grid"><div className="classification-card"><strong>DOCUMENT-AWARE</strong><p>Works across uploaded research documents.</p></div><div className="classification-card"><strong>WEB-AWARE</strong><p>Adds current web sources through Tavily.</p></div><div className="classification-card"><strong>RETRIEVAL-GROUNDED</strong><p>Builds context before generation.</p></div><div className="classification-card"><strong>CITATION-AWARE</strong><p>Connects answers to supporting sources.</p></div><div className="classification-card"><strong>TESTED</strong><p>53 automated tests passed.</p></div><div className="classification-card"><strong>DEPLOYED</strong><p>Available on Render.</p></div></div></section>
+        <div className="case-section-heading"><span>Project links</span><p>The completed system is available to inspect and run.</p></div><div className="case-actions"><a className="button button-solid" href="https://ai-research-document-agent.onrender.com" target="_blank" rel="noreferrer">View project / Live demo <Arrow /></a><a className="button button-outline" href="https://github.com/manyamthulasiprakashh-bit/ai-research-document-agent" target="_blank" rel="noreferrer">GitHub <Arrow /></a></div>
+        <button className="back-to-files" type="button" onClick={closeCase}>← Back to Case Files</button>
+      </div>
+      <button className="case-toggle" type="button" aria-expanded={expanded} aria-controls="case-002-content" onClick={() => setExpanded((value) => !value)}><span>{expanded ? "Close case file" : "View case file"}</span><Arrow /></button>
+    </article>
+  );
+}
