@@ -6,9 +6,10 @@ export type Project = {
   solution: string;
   technologies: string[];
   status: string;
-  github: string;
-  liveDemo: string;
+  github?: string;
+  liveDemo?: string;
   caseId?: string;
+  linksDisabled?: boolean;
 };
 
 export type SkillGroup = { name: string; skills: string[] };
@@ -21,7 +22,7 @@ export type ImplementationFile = { path: string; purpose: string };
 export const projects: Project[] = [
   { number: "01", name: "YouTube Trend Intelligence Platform", summary: "A system for studying what is gaining momentum, and why.", problem: "Signal is buried inside a fast-moving stream of videos, titles, and categories.", solution: "A platform for collecting, transforming, and exploring trend signals.", technologies: ["Python", "Pandas", "APIs", "Data viz"], status: "In focus", github: "https://github.com/manyamthulasiprakashh-bit/youtube-trend-intelligence", liveDemo: "https://youtube-trend-intelligence.onrender.com", caseId: "case-001" },
   { number: "02", name: "AI Research & Document Agent", summary: "An AI-powered research assistant that combines local documents and web sources to generate grounded research answers with citations.", problem: "Research information is fragmented across local documents and the web, making reliable synthesis slow and difficult to trace.", solution: "A production-oriented RAG platform with document indexing, semantic retrieval, Tavily web research, Gemini synthesis, persistent sessions, citations, evaluation, and API deployment.", technologies: ["Python", "FastAPI", "RAG", "Gemini", "Tavily", "Vector Search", "SQLite", "Render"], status: "Completed / Deployed", github: "https://github.com/manyamthulasiprakashh-bit/ai-research-document-agent", liveDemo: "https://ai-research-document-agent.onrender.com/ui", caseId: "case-002" },
-  { number: "03", name: "AI-Powered Developer Operation Platform", summary: "A platform concept for bringing AI closer to everyday engineering work.", problem: "Developer operations involve repeated context gathering, decisions, and handoffs.", solution: "An editable project direction for exploring AI-assisted developer workflows.", technologies: ["Python", "AI Agents", "MLOps", "Cloud"], status: "Being framed", github: "#contact", liveDemo: "#contact" },
+  { number: "03", name: "AI-Powered Developer Operation Platform", summary: "A platform concept for bringing AI closer to everyday engineering work.", problem: "Developer operations involve repeated context gathering, decisions, and handoffs.", solution: "Explore how AI agents can assist developers with recurring engineering operations by gathering context, reasoning over tasks, coordinating workflows, and reducing repetitive operational work.", technologies: ["PYTHON", "AI AGENTS", "MLOPS", "CLOUD"], status: "BEING FRAMED", github: "https://github.com/manyamthulasiprakashh-bit/ai-powered-developer-operations-platform", caseId: "case-003" },
   { number: "04", name: "Future Project", summary: "The next question is still being framed.", problem: "Good engineering starts before the repository: with a problem worth investigating.", solution: "This space stays open for the next honest experiment and its build notes.", technologies: ["Curiosity", "Iteration", "Systems"], status: "Open file", github: "#contact", liveDemo: "#contact" },
 ];
 

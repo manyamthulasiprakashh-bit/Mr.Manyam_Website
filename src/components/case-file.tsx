@@ -99,6 +99,81 @@ const researchCaseNav = [
   { label: "Result", id: "case-002-result" },
 ];
 
+const developerOpsCaseNav = [
+  { label: "Problem", id: "case-003-problem" },
+  { label: "Why it matters", id: "case-003-why" },
+  { label: "Architecture", id: "case-003-architecture" },
+  { label: "Data flow", id: "case-003-flow" },
+  { label: "GitHub", id: "case-003-github" },
+  { label: "Workflow", id: "case-003-workflow" },
+  { label: "Current state", id: "case-003-current" },
+  { label: "Limitations", id: "case-003-limitations" },
+  { label: "Next steps", id: "case-003-next" },
+];
+
+export function DeveloperOpsCaseFile({ Arrow }: CaseFileProps) {
+  const [expanded, setExpanded] = useState(false);
+  const [activeSection, setActiveSection] = useState(developerOpsCaseNav[0].id);
+
+  useEffect(() => {
+    const openFromHash = () => {
+      if (window.location.hash === "#case-003") setExpanded(true);
+    };
+    const openFromEvent = (event: Event) => {
+      if ((event as CustomEvent<string>).detail === "case-003") setExpanded(true);
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    window.addEventListener("open-case-file", openFromEvent);
+    return () => {
+      window.removeEventListener("hashchange", openFromHash);
+      window.removeEventListener("open-case-file", openFromEvent);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const sections = developerOpsCaseNav.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible?.target.id) setActiveSection(visible.target.id);
+    }, { rootMargin: "-24% 0px -62%", threshold: [0.15, 0.5, 0.9] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [expanded]);
+
+  const closeCase = () => {
+    setExpanded(false);
+    window.history.replaceState(null, "", "#cases");
+    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900;
+    window.setTimeout(() => document.getElementById("cases")?.scrollIntoView({ behavior: "smooth", block: "start" }), delay);
+  };
+
+  return (
+    <article className={`case-file ${expanded ? "is-expanded" : ""}`} id="case-003">
+      <header className="case-heading"><span className="case-index">CASE 003</span><h3>AI-Powered Developer<br className="desktop-break" /> Operation Platform</h3><span className="case-accent" /></header>
+      <div className="case-status"><span>Status</span><strong>BEING FRAMED</strong><p>An AI-assisted platform for developer operations and engineering workflow support.</p></div>
+      <div className="case-question case-preview-question"><span>The question</span><p>How can AI help developers move from context gathering to action without slowing down the engineering loop?</p></div>
+      <div className="case-file-body" id="case-003-content">
+        <div className="case-progress" aria-label="Case study progress"><div className="case-progress-track"><span style={{ width: `${((developerOpsCaseNav.findIndex((item) => item.id === activeSection) + 1) / developerOpsCaseNav.length) * 100}%` }} /></div><span>{String(developerOpsCaseNav.findIndex((item) => item.id === activeSection) + 1).padStart(2, "0")} / {String(developerOpsCaseNav.length).padStart(2, "0")}</span></div>
+        <nav className="case-local-nav" aria-label="Case study sections">{developerOpsCaseNav.map((item) => <a className={activeSection === item.id ? "is-active" : ""} href={`#${item.id}`} key={item.id}>{item.label}</a>)}</nav>
+        <section className="case-study-section" id="case-003-problem"><div className="case-section-heading"><span>01 / The problem</span><p>Developer work often involves repeated context gathering before meaningful progress starts.</p></div><p className="case-statement">Engineering teams spend time collecting repository context, tracing recent changes, examining issues, checking deployment status, and translating operational signals into decisions. These tasks repeat across tickets, pull requests, and release work and can slow the path from intent to action.</p></section>
+        <section className="case-study-section" id="case-003-why"><div className="case-section-heading"><span>02 / Why this problem matters</span><p>Context switching is expensive in real engineering work.</p></div><p className="case-statement">When developers have to manually assemble context from code, issues, CI, docs, and runtime signals, the time spent on investigation can dominate the work. A platform that helps surface the right evidence earlier has the potential to reduce friction, improve handoff quality, and give teams a more structured operating loop.</p></section>
+        <section className="case-study-section" id="case-003-architecture"><div className="case-section-heading"><span>03 / System architecture</span><p>The system is designed around AI-assisted operations rather than a single model-only interface.</p></div><div className="case-architecture"><div className="architecture-node"><span>01</span><strong>Developer task</strong><p>A ticket, issue, workflow request, or operational question begins the flow.</p><i aria-hidden="true">↓</i></div><div className="architecture-node"><span>02</span><strong>Context adapters</strong><p>GitHub, repository state, app metadata, and operational inputs are collected through adapters.</p><i aria-hidden="true">↓</i></div><div className="architecture-node"><span>03</span><strong>AI operations layer</strong><p>An agent or orchestration layer interprets the task, chooses which context to inspect, and structures the reasoning.</p><i aria-hidden="true">↓</i></div><div className="architecture-node"><span>04</span><strong>Workflow engine</strong><p>Tasks are coordinated into actionable developer operations: triage, context preparation, summarization, and next-step guidance.</p><i aria-hidden="true">↓</i></div><div className="architecture-node"><span>05</span><strong>Output surface</strong><p>The result is returned as a clear recommendation, summary, or operational next step.</p></div></div></section>
+        <section className="case-study-section" id="case-003-flow"><div className="case-section-heading"><span>04 / Frontend and backend data flow</span><p>Key data moves from the user interface into the AI operations pipeline and back.</p></div><div className="data-flow"><div className="data-flow-node"><span>01</span><strong>User request</strong><i aria-hidden="true">↓</i></div><div className="data-flow-node"><span>02</span><strong>Frontend request payload</strong><i aria-hidden="true">↓</i></div><div className="data-flow-node"><span>03</span><strong>Backend API</strong><i aria-hidden="true">↓</i></div><div className="data-flow-node"><span>04</span><strong>Repository / GitHub / workflow context</strong><i aria-hidden="true">↓</i></div><div className="data-flow-node"><span>05</span><strong>AI reasoning and orchestration</strong><i aria-hidden="true">↓</i></div><div className="data-flow-node"><span>06</span><strong>Structured response</strong><i aria-hidden="true">↓</i></div><div className="data-flow-node"><span>07</span><strong>Frontend display</strong></div></div><p className="case-statement">The frontend is the entry surface; the backend organizes the operational context and ensures the AI produces response content grounded in the available engineering artifacts rather than generic assumptions.</p></section>
+        <section className="case-study-section" id="case-003-github"><div className="case-section-heading"><span>05 / GitHub integration</span><p>GitHub is a natural source of engineering context for this platform.</p></div><div className="case-detail-grid"><section className="case-detail-card"><span>Repository context</span><h4>Issues / PRs / commits</h4><p>The platform is designed to gather repository activity and work artifacts to inform developer-facing analysis.</p></section><section className="case-detail-card"><span>Operational evidence</span><h4>Code + workflow metadata</h4><p>Pull request history, task context, and linked changes provide the working signals on which AI assistance can act.</p></section><section className="case-detail-card"><span>Developer workflow</span><h4>Actionable summaries</h4><p>GitHub integration helps convert a noisy stream of updates into a useful starting point for decision-making.</p></section></div></section>
+        <section className="case-study-section" id="case-003-workflow"><div className="case-section-heading"><span>06 / Developer operations workflow</span><p>The intended workflow is to reduce repeated setup and triage effort.</p></div><ul className="evidence-list"><li>Capture the developer task or operational question.</li><li>Collect relevant repository and GitHub context.</li><li>Identify the likely decision or troubleshooting path.</li><li>Compose a grounded response with the supporting signals.</li><li>Present a suggested next action or operational summary.</li></ul></section>
+        <section className="case-study-section" id="case-003-current"><div className="case-section-heading"><span>07 / Current implementation</span><p>This project is still being framed rather than claimed as a production deployment.</p></div><div className="implementation-grid"><div><span>Primary focus</span><strong>AI-assisted developer operations</strong></div><div><span>AI pattern</span><strong>Agentic orchestration with context</strong></div><div><span>Data sources</span><strong>Repo / GitHub / engineering workflow signals</strong></div><div><span>Output style</span><strong>Operational summaries and next-step guidance</strong></div></div><p className="case-statement">The current implementation is best understood as a concept and design direction: the platform is being shaped around the repeated work developers do and the value of surfacing more context earlier in the process.</p></section>
+        <section className="case-study-section" id="case-003-limitations"><div className="case-section-heading"><span>08 / Limitations</span><p>Limits are important to name honestly in the current stage.</p></div><ul className="evidence-list"><li>No verified public deployment is currently available.</li><li>Operational workflows require careful integration with real repository and CI contexts.</li><li>AI guidance depends on the quality and completeness of the available context.</li><li>Security and access boundaries are important when connecting to internal systems and GitHub data.</li><li>Developer tasks are highly variable, so generalized automation must remain transparent and controllable.</li></ul></section>
+        <section className="case-study-section" id="case-003-next"><div className="case-section-heading"><span>09 / Future improvements</span><p>Future work is focused on making the system more practical and grounded.</p></div><ul className="evidence-list future-list"><li>Expand the workflow to include code review summaries, issue triage, and release context.</li><li>Add structured repository and GitHub retrieval so the AI can reason from current evidence rather than assumptions.</li><li>Refine the orchestration logic to separate retrieval, synthesis, and action recommendations.</li><li>Strengthen access control and environment isolation for real engineering environments.</li><li>Evaluate which developer operations benefit most from automation and which require human review.</li></ul></section>
+        <div className="case-section-heading"><span>Project links</span><p>Repository access is available; public live deployment is not yet verified.</p></div>
+        <button className="back-to-files" type="button" onClick={closeCase}>← Back to Case Files</button>
+      </div>
+      <button className="case-toggle" type="button" aria-expanded={expanded} aria-controls="case-003-content" onClick={() => setExpanded((value) => !value)}><span>{expanded ? "Close case file" : "View case file"}</span><Arrow /></button>
+    </article>
+  );
+}
+
 export function ResearchCaseFile({ Arrow }: CaseFileProps) {
   const [expanded, setExpanded] = useState(false);
   const [activeSection, setActiveSection] = useState(researchCaseNav[0].id);
